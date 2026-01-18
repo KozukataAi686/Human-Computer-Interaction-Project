@@ -1,0 +1,71 @@
+﻿<Window x:Class="InnerSpace.CalendarWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:InnerSpace"
+        Title="时光档案" Height="600" Width="500"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="Transparent" AllowsTransparency="True" WindowStyle="None"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+
+    <Window.Resources>
+        <local:DateToVisibilityConverter x:Key="DateToVisibilityConverter"/>
+    </Window.Resources>
+
+    <Border CornerRadius="30" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="40" Color="#64748B" Opacity="0.3" ShadowDepth="0"/>
+        </Border.Effect>
+
+        <Grid Margin="30">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid Margin="0,0,0,20">
+                <TextBlock Text="时光档案" FontSize="24" FontWeight="Bold" Foreground="#1E293B"/>
+                <Button Content="✕" HorizontalAlignment="Right" FontSize="20" Foreground="#94A3B8" Background="Transparent" BorderThickness="0" Cursor="Hand" Click="btnClose_Click"/>
+            </Grid>
+
+            <Viewbox Grid.Row="1">
+                <Calendar x:Name="MainCalendar" Background="Transparent" BorderThickness="0" SelectedDatesChanged="MainCalendar_SelectedDatesChanged">
+                    <Calendar.CalendarDayButtonStyle>
+                        <Style TargetType="CalendarDayButton">
+                            <Setter Property="FontSize" Value="14"/>
+                            <Setter Property="Margin" Value="2"/>
+                            <Setter Property="Width" Value="40"/>
+                            <Setter Property="Height" Value="40"/>
+                            <Setter Property="Cursor" Value="Hand"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="CalendarDayButton">
+                                        <Grid>
+                                            <Border x:Name="bd" CornerRadius="20" Background="Transparent">
+                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+
+                                            <Ellipse Width="4" Height="4" Fill="#6366F1" VerticalAlignment="Bottom" Margin="0,0,0,6" 
+                                                     Visibility="{Binding Converter={StaticResource DateToVisibilityConverter}}"/>
+                                        </Grid>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="bd" Property="Background" Value="#6366F1"/>
+                                                <Setter Property="Foreground" Value="White"/>
+                                            </Trigger>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="bd" Property="Background" Value="#E0E7FF"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </Calendar.CalendarDayButtonStyle>
+                </Calendar>
+            </Viewbox>
+
+            <TextBlock Grid.Row="2" Text="点击日期查看当天的情绪曲线与任务详情" FontSize="12" Foreground="#94A3B8" HorizontalAlignment="Center" Margin="0,20,0,0"/>
+        </Grid>
+    </Border>
+</Window>

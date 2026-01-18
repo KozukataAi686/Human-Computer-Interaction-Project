@@ -1,0 +1,214 @@
+﻿<Window x:Class="InnerSpace.MoodWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="InnerSpace - 情绪着陆" Height="812" Width="375"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Background="Transparent" AllowsTransparency="True" WindowStyle="None"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+
+    <Window.Resources>
+        <Style x:Key="MinimalSlider" TargetType="Slider">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Slider">
+                        <Grid>
+                            <Border Name="Track" Background="#20000000" CornerRadius="4" Width="6" HorizontalAlignment="Center"/>
+                            <Border Name="Fill" Background="#80FFFFFF" CornerRadius="4" Width="6" HorizontalAlignment="Center" VerticalAlignment="Bottom" 
+                                    Height="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Value, Converter={x:Null}}"/>
+                            <Track Name="PART_Track">
+                                <Track.Thumb>
+                                    <Thumb>
+                                        <Thumb.Template>
+                                            <ControlTemplate>
+                                                <Grid>
+                                                    <Border Width="36" Height="36" CornerRadius="18" Background="White" Margin="0">
+                                                        <Border.Effect>
+                                                            <DropShadowEffect Color="#999" BlurRadius="15" ShadowDepth="4" Opacity="0.2"/>
+                                                        </Border.Effect>
+                                                    </Border>
+                                                    <Border Width="12" Height="12" CornerRadius="6" Background="{Binding ElementName=MainGrid, Path=Background.Color}" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.5"/>
+                                                </Grid>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border CornerRadius="40" Margin="10">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="20" ShadowDepth="0" Opacity="0.2" Color="Black"/>
+        </Border.Effect>
+
+        <Border CornerRadius="40" ClipToBounds="True" BorderBrush="#80FFFFFF" BorderThickness="1">
+            <Grid x:Name="MainGrid">
+                <Grid.Background>
+                    <SolidColorBrush x:Name="BgBrush" Color="#E0F2FE"/>
+                </Grid.Background>
+
+                <Canvas>
+                    <Ellipse x:Name="Glow1" Width="400" Height="400" Fill="White" Opacity="0.5" Canvas.Left="-100" Canvas.Top="-100">
+                        <Ellipse.Effect>
+                            <BlurEffect Radius="120"/>
+                        </Ellipse.Effect>
+                        <Ellipse.RenderTransform>
+                            <TranslateTransform x:Name="Glow1Trans"/>
+                        </Ellipse.RenderTransform>
+                        <Ellipse.Triggers>
+                            <EventTrigger RoutedEvent="Loaded">
+                                <BeginStoryboard>
+                                    <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+                                        <DoubleAnimation Storyboard.TargetName="Glow1Trans" Storyboard.TargetProperty="X" To="50" Duration="0:0:10"/>
+                                        <DoubleAnimation Storyboard.TargetName="Glow1Trans" Storyboard.TargetProperty="Y" To="50" Duration="0:0:15"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                        </Ellipse.Triggers>
+                    </Ellipse>
+
+                    <Ellipse x:Name="Glow2" Width="400" Height="400" Fill="#BFDBFE" Opacity="0.3" Canvas.Right="-100" Canvas.Bottom="-50">
+                        <Ellipse.Effect>
+                            <BlurEffect Radius="120"/>
+                        </Ellipse.Effect>
+                        <Ellipse.RenderTransform>
+                            <TranslateTransform x:Name="Glow2Trans"/>
+                        </Ellipse.RenderTransform>
+                        <Ellipse.Triggers>
+                            <EventTrigger RoutedEvent="Loaded">
+                                <BeginStoryboard>
+                                    <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+                                        <DoubleAnimation Storyboard.TargetName="Glow2Trans" Storyboard.TargetProperty="X" To="-60" Duration="0:0:12"/>
+                                        <DoubleAnimation Storyboard.TargetName="Glow2Trans" Storyboard.TargetProperty="Y" To="-40" Duration="0:0:18"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                        </Ellipse.Triggers>
+                    </Ellipse>
+                </Canvas>
+
+                <Grid VerticalAlignment="Top" Margin="30,40,30,0">
+                    <TextBlock Text="InnerSpace" FontSize="18" FontWeight="Bold" Foreground="#334155" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                    <Button HorizontalAlignment="Right" VerticalAlignment="Center" Width="30" Height="30" Click="BtnClose_Click" Cursor="Hand" Background="Transparent" BorderThickness="0">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Grid Background="Transparent">
+                                    <Path Data="M0,0 L10,10 M10,0 L0,10" Stroke="#64748B" StrokeThickness="2" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Grid>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </Grid>
+
+                <StackPanel VerticalAlignment="Top" Margin="0,80,0,0" HorizontalAlignment="Center">
+                    <TextBlock x:Name="txtDate" Text="JAN 16, 2026" FontSize="18" FontWeight="SemiBold" Foreground="#64748B" HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel VerticalAlignment="Top" Margin="0,110,0,0" HorizontalAlignment="Center">
+                    <StackPanel Margin="0,0,0,30">
+                        <TextBlock x:Name="lblTitle" Text="平静如水" FontSize="32" FontWeight="Black" Foreground="#1E293B" HorizontalAlignment="Center" Margin="0,0,0,8">
+                            <TextBlock.Effect>
+                                <DropShadowEffect Color="White" BlurRadius="10" ShadowDepth="0" Opacity="0.8"/>
+                            </TextBlock.Effect>
+                        </TextBlock>
+                        <TextBlock x:Name="lblDesc" Text="让思绪随云朵静静漂浮" FontSize="14" Foreground="#475569" HorizontalAlignment="Center" TextAlignment="Center" Width="260" TextWrapping="Wrap" LineHeight="20"/>
+                    </StackPanel>
+
+                    <Border x:Name="IconBorder" Width="180" Height="180" CornerRadius="90" Background="#40FFFFFF" Margin="0,0,0,40">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#FFF" BlurRadius="30" ShadowDepth="0" Opacity="0.6"/>
+                        </Border.Effect>
+                        <TextBlock x:Name="lblIcon" Text="☁️" FontSize="90" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                            <TextBlock.RenderTransform>
+                                <ScaleTransform x:Name="IconScale" ScaleX="1" ScaleY="1"/>
+                            </TextBlock.RenderTransform>
+                        </TextBlock>
+                    </Border>
+
+                    <Grid Width="320" Height="220">
+                        <Canvas>
+                            <TextBlock Text="Joy" FontSize="12" FontWeight="Bold" Foreground="#94A3B8" Canvas.Right="40" Canvas.Top="-23" Canvas.Left="254"/>
+                            <TextBlock Text="Calm" FontSize="12" FontWeight="Bold" Foreground="#94A3B8" Canvas.Right="40" Canvas.Top="70" Canvas.Left="249"/>
+                            <TextBlock Text="Deep" FontSize="12" FontWeight="Bold" Foreground="#94A3B8" Canvas.Right="40" Canvas.Bottom="20" HorizontalAlignment="Center" Canvas.Left="249" Canvas.Top="158" VerticalAlignment="Top"/>
+                        </Canvas>
+
+                        <Slider x:Name="MoodSlider" Orientation="Vertical" Minimum="0" Maximum="100" Value="50" 
+                                Style="{StaticResource MinimalSlider}" 
+                                HorizontalAlignment="Center" Height="200" 
+                                ValueChanged="MoodSlider_ValueChanged" Margin="0,-24,0,44"/>
+                    </Grid>
+                    <Button Content="记录此刻" Width="220" Height="56" FontSize="20" FontWeight="Bold" Foreground="#1E293B" Click="btnRecord_Click" Cursor="Hand">
+                        <Button.Template>
+                            <ControlTemplate TargetType="{x:Type Button}">
+                                <Border x:Name="border" CornerRadius="28" Background="#CCFFFFFF" BorderBrush="White" BorderThickness="1">
+                                    <Border.Effect>
+                                        <DropShadowEffect Color="#A0B0C0" BlurRadius="15" ShadowDepth="4" Opacity="0.3"/>
+                                    </Border.Effect>
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="border" Property="Background" Value="#FFFFFF"/>
+                                    </Trigger>
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter TargetName="border" Property="RenderTransform">
+                                            <Setter.Value>
+                                                <ScaleTransform ScaleX="0.96" ScaleY="0.96" CenterX="110" CenterY="28"/>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                    <Button Content="心情无变化，直接进入 >" Margin="0,20,0,0" FontSize="16" Foreground="#64748B" Cursor="Hand" Click="btnSkip_Click">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="Transparent">
+                                    <TextBlock Text="{TemplateBinding Content}" HorizontalAlignment="Center" TextDecorations="Underline"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </StackPanel>
+
+                <Grid x:Name="SuccessOverlay" Visibility="Collapsed">
+                    <Border Background="#401E293B" CornerRadius="40">
+                        <Border.Effect>
+                            <BlurEffect Radius="10"/>
+                        </Border.Effect>
+                    </Border>
+                    <Border Width="260" Height="160" Background="#F8FAFC" CornerRadius="24" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="40" ShadowDepth="10" Color="#64748B" Opacity="0.3"/>
+                        </Border.Effect>
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock Text="✨" FontSize="40" HorizontalAlignment="Center" Margin="0,0,0,10">
+                                <TextBlock.Triggers>
+                                    <EventTrigger RoutedEvent="Loaded">
+                                        <BeginStoryboard>
+                                            <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+                                                <DoubleAnimation Storyboard.TargetProperty="FontSize" To="44" Duration="0:0:0.8"/>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </EventTrigger>
+                                </TextBlock.Triggers>
+                            </TextBlock>
+                            <TextBlock Text="心情已记录" FontSize="18" FontWeight="Bold" Foreground="#334155" HorizontalAlignment="Center"/>
+                            <TextBlock Text="正在前往今日目标..." FontSize="13" Foreground="#94A3B8" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+            </Grid>
+        </Border>
+    </Border>
+</Window>
